@@ -42,19 +42,6 @@ npm run db:push
 npm run db:seed                 # optional: test@frostflow.local / frostflow-demo 
 npm run dev                     # web :3000, worker API :4000
 ```
-
-Checks: `npm run type-check` · `npm run build` · `npm run lint -w apps/web`
-
-## Deployment
-
-**Docker (everything):** `docker compose -f infrastructure/docker-compose.yml --profile app up -d --build`
-(runs `prisma db push`, then worker + web).
-
-**Split hosting:** deploy `apps/web` (Express + React Dockerfile) and `apps/worker` (Dockerfile; needs ~1 GB RAM for Chromium),
-point both at the same Postgres and Redis, and set on both: `DATABASE_URL`, `INTERNAL_API_KEY`;
-web also needs `WORKER_API_URL`, `APP_URL`; worker needs `REDIS_URL`.
-
-**Notes**
 - Everything is free. Signed-in users get all features (unlimited scans, 25-page crawl, AI report, PDF, monitors). Visitors who aren't signed in get 3 single-page scans/day.
 - Run the worker behind a reverse proxy; the web app forwards the visitor IP for free-tier rate limiting via `x-real-ip` / `x-forwarded-for`.
 - Scans only target public hosts (private/loopback ranges are blocked).
