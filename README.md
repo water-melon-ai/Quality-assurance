@@ -2,7 +2,7 @@
 
 > **"Your client site is probably broken somewhere. FrostFlow finds it before they do."**
 
-A full QA audit engine for freelancers, small agencies, and non-technical founders. Delivers a beautiful, plain-English report in 60 seconds — no setup, no code, just a URL.
+AQA audit engine for freelancers, small agencies, and non-technical founders. Delivers a beautiful, plain-English report in 60 seconds — no setup, no code, just a URL.
 
 ---
 
